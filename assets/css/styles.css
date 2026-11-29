@@ -2538,3 +2538,10 @@ html.a11y-contrast .sbox { border: 2px solid #fff !important; }
 .sup-miss { color: #B30F22; font-weight: 700; }
 .sup-preview td, .sup-preview th { font-size: .82rem; }
 @media (max-width: 639px) { .sup-map-row { grid-template-columns: 1fr; gap: 4px; } .sup-list li { flex-wrap: wrap; } }
+
+/* Phones and tablets: the closed filters panel (off screen) is out of reach for the keyboard and screen readers too —
+   hidden once it has slid out, visible from the moment it starts sliding in */
+@media (max-width: 1023px) {
+  .cat-side { visibility: hidden; transition: transform 320ms var(--ease-out), visibility 0s linear 320ms; }
+  .cat-side.is-open { visibility: visible; transition: transform 320ms var(--ease-out), visibility 0s; }
+}
