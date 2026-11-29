@@ -2496,3 +2496,42 @@ html.a11y-contrast .sbox { border: 2px solid #fff !important; }
 .product-card .product-media img[src*="/products/import/"] { object-fit: contain; padding: 14px 18px; }
 .product-page-media:has(img[src*="/products/import/"]) { background: #fff; }
 .product-page-media img[src*="/products/import/"] { object-fit: contain; padding: 28px; max-height: 560px; }
+
+/* Admin: ספקים (suppliers) and הוספת ספק */
+.sup-list { display: grid; gap: 8px; }
+.sup-list li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; }
+.sup-list li > .min-w-0 { flex: 1; }
+.sup-list li.is-active { border-color: var(--success); background: #F4FBF7; }
+.sup-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); flex: none; }
+.is-active .sup-dot { background: var(--success); box-shadow: 0 0 0 4px #DDF3E6; }
+.sup-badge { font-size: .76rem; font-weight: 800; color: var(--success); background: #E7F6EE; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.sup-form { display: grid; gap: 18px; padding: 18px; border: 1.5px solid var(--ink); border-radius: 16px; background: #FCFCFD; }
+.sup-step { display: grid; gap: 12px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.sup-step legend { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; margin-bottom: 10px; }
+.sup-step legend small { font-weight: 500; color: var(--muted); font-size: .82rem; }
+.sup-n { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: .85rem; flex: none; }
+.sup-field { display: grid; gap: 5px; font-size: .9rem; font-weight: 700; min-width: 220px; flex: 1; }
+.sup-field small { font-weight: 500; color: var(--muted); }
+.sup-try { margin-inline-start: 6px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: .75rem; cursor: pointer; }
+.sup-try:hover { border-color: var(--ink); }
+.sup-radios { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.sup-radio { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; background: #fff; }
+.sup-radio:has(input:checked) { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) inset; }
+.sup-radio input { margin-top: 4px; }
+.sup-radio span { display: grid; gap: 2px; font-size: .9rem; }
+.sup-radio small { color: var(--muted); font-size: .78rem; }
+.sup-key { display: grid; gap: 12px; padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.sup-env { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: #FFF8E6; color: #5C4300; font-size: .85rem; }
+.sup-env p:first-child { display: flex; align-items: center; gap: 6px; }
+.sup-line { display: block; padding: 8px 10px; border-radius: 8px; background: #1C1F26; color: #E8EAED; font-size: .85rem; user-select: all; overflow-x: auto; white-space: nowrap; }
+.sup-ok, .sup-error { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; font-size: .9rem; }
+.sup-ok { background: #E7F6EE; color: var(--success); }
+.sup-error { background: #FDE8EA; color: #B30F22; font-weight: 700; }
+.sup-map { display: grid; gap: 8px; }
+.sup-map-row { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr) minmax(0, 1fr); align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.sup-map-row small { font-size: .76rem; }
+.sup-val { font-size: .82rem; color: var(--ink-2); background: var(--soft); border-radius: 8px; padding: 4px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 1.6em; }
+.sup-val:empty { background: none; }
+.sup-miss { color: #B30F22; font-weight: 700; }
+.sup-preview td, .sup-preview th { font-size: .82rem; }
+@media (max-width: 639px) { .sup-map-row { grid-template-columns: 1fr; gap: 4px; } .sup-list li { flex-wrap: wrap; } }
