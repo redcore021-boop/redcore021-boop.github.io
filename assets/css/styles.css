@@ -2448,7 +2448,10 @@ html.a11y-contrast .sbox { border: 2px solid #fff !important; }
    - the desk drawings (desks / pc-desks) are drawn by script after the page shows: until then, the space of the
      drawing (420×280) is kept, so what's below doesn't move down when it appears
    - phones, the home banner: the picture's place is kept (it shows up to 320px tall there) before it downloads */
-.model-art:empty::before { content: ""; display: block; aspect-ratio: 420 / 280; }
+/* (only the drawings a script draws later: data-art / data-model-art. An empty box with neither, like the two on the
+   home page, is never drawn, so it keeps no space — it showed up as a big empty frame) */
+.model-art[data-art]:empty::before, .model-art[data-model-art]:empty::before { content: ""; display: block; aspect-ratio: 420 / 280; }
+.model-art:empty:not([data-art]):not([data-model-art]) { display: none; }
 @media (max-width: 767.98px) {
   .st-slide.is-dark .st-media:has(img) { min-height: 320px; }
 }
