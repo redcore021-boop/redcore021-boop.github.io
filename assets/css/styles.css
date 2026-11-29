@@ -2436,3 +2436,7 @@ html.a11y-contrast .sbox { border: 2px solid #fff !important; }
 .sb-sum li { display: flex; justify-content: space-between; gap: 12px; }
 .sb-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #E6E8EC; font-weight: 700; }
 .sb-total strong { font-size: 1.6rem; font-weight: 800; }
+
+/* Brand row on a touch screen: a plain row the finger moves, snapping gently to a tile (no sliding loop) */
+.brand-track.is-touch { scroll-snap-type: x proximity; scroll-padding-inline: 4px; -webkit-overflow-scrolling: touch; }
+.brand-track.is-touch .brand-tile { scroll-snap-align: start; }
