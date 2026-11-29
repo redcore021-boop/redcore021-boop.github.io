@@ -2489,3 +2489,10 @@ html.a11y-contrast .sbox { border: 2px solid #fff !important; }
 .imp-runs { display: grid; gap: 6px; }
 .imp-runs li { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .imp-runs li:last-child { border-bottom: 0; }
+
+/* Imported products (supplier import, Icecat): square maker shots on white. Shown whole (not cropped to fill the
+   frame like our own 4:3 photos), on white, with a little air around them */
+.product-card .product-media:has(img[src*="/products/import/"]) { background: #fff; }
+.product-card .product-media img[src*="/products/import/"] { object-fit: contain; padding: 14px 18px; }
+.product-page-media:has(img[src*="/products/import/"]) { background: #fff; }
+.product-page-media img[src*="/products/import/"] { object-fit: contain; padding: 28px; max-height: 560px; }
