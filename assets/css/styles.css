@@ -2545,3 +2545,9 @@ html.a11y-contrast .sbox { border: 2px solid #fff !important; }
   .cat-side { visibility: hidden; transition: transform 320ms var(--ease-out), visibility 0s linear 320ms; }
   .cat-side.is-open { visibility: visible; transition: transform 320ms var(--ease-out), visibility 0s; }
 }
+
+/* Admin lists (AutoForm): a long item title (e.g. "black,שחור,#15171C") is cut with "…" instead of pushing the row,
+   and its buttons, past the screen on a phone */
+.af-list > * { min-width: 0; }
+.af-item > summary > span { min-width: 0; }
+.af-tools { flex: none; }
