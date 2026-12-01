@@ -2627,3 +2627,51 @@ html.a11y-contrast .sbox { border: 2px solid #fff !important; }
 .mm-side { grid-area: side; }
 .mm-main { grid-area: main; }
 .mm-quick { grid-area: quick; background: #1D2027; border-inline-end: 1px solid rgba(255, 255, 255, .06); }
+
+/* The categories menu's display window (replaces the two picture cards): a lit stage with the category's two flagships
+   overlapping, the back one turned a little, a shadow under them and a slow float. Product shots on white melt into
+   the light stage (multiply), so they stand on it like in a shop window. Decoration only */
+.mm-stage { position: relative; min-height: 0; border-radius: 20px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(120% 85% at 50% 30%, #FFFFFF 0%, #F3F4F7 52%, #DCDFE5 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 24px 50px -28px rgba(0, 0, 0, .8); }
+.mm-stage-glow { position: absolute; inset: auto -20% -18% -20%; height: 55%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(229, 19, 43, .26), rgba(229, 19, 43, .08) 55%, transparent 100%); }
+.mm-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 32%); mix-blend-mode: soft-light; }
+.mm-prod { position: absolute; object-fit: contain; mix-blend-mode: multiply; will-change: transform; }
+.mm-prod.is-front { z-index: 2; width: 80%; height: 58%; inset-inline-start: 4%; bottom: 14%; animation: mm-float 6.5s ease-in-out infinite; }
+.mm-prod.is-back { z-index: 1; width: 66%; height: 46%; inset-inline-end: 2%; top: 8%; opacity: .93; transform: rotate(-9deg);
+  animation: mm-float-back 7.5s ease-in-out infinite; }
+.mm-stage.is-one .mm-prod.is-front { width: 86%; height: 66%; inset-inline-start: 7%; bottom: 16%; }
+.mm-stage-floor { position: absolute; z-index: 1; left: 14%; right: 14%; bottom: 9%; height: 7%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(17, 19, 24, .28), transparent); animation: mm-floor 6.5s ease-in-out infinite; }
+@keyframes mm-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes mm-float-back { 0%, 100% { transform: rotate(-9deg) translateY(0); } 50% { transform: rotate(-7deg) translateY(-5px); } }
+@keyframes mm-floor { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.9); opacity: .75; } }
+/* photos with their own background (not product shots): framed, overlapping, on a dark stage */
+.mm-stage.is-photo { background: radial-gradient(110% 80% at 50% 30%, #2C303A 0%, #191B21 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.mm-stage.is-photo .mm-prod { mix-blend-mode: normal; object-fit: cover; border-radius: 14px; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .9); }
+.mm-stage.is-photo .mm-stage-floor { display: none; }
+/* no pictures (תיקונים, a category before its products): its icon, big, in a glowing ring on a dark stage */
+.mm-stage:has(.mm-stage-icon) { background: radial-gradient(100% 70% at 50% 45%, #2A1218 0%, #191B21 70%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.mm-stage:has(.mm-stage-icon) .mm-stage-floor, .mm-stage:has(.mm-stage-icon)::after { display: none; }
+.mm-stage-icon { position: absolute; inset: 0; display: grid; place-items: center; }
+.mm-stage-icon svg { width: 110px; height: 110px; padding: 34px; box-sizing: content-box; color: #FF5468; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(229, 19, 43, .22), rgba(229, 19, 43, .04)); box-shadow: 0 0 0 1px rgba(255, 84, 104, .25), 0 0 60px -10px rgba(229, 19, 43, .55);
+  animation: mm-float 6.5s ease-in-out infinite; }
+/* the stage keeps the whole column's height */
+.mm-body { grid-template-columns: minmax(0, 1fr) 270px; }
+@media (max-width: 1180px) { .mm-body { grid-template-columns: minmax(0, 1fr) 200px; } }
+@media (prefers-reduced-motion: reduce) { .mm-prod, .mm-stage-floor, .mm-stage-icon svg { animation: none; } }
+/* (the display window, filled: the products big and down on the floor, the back one rising behind the front one and
+   overlapping it, the shadow right under the front one; the shots' own white margins are made up with a slight zoom) */
+.mm-prod.is-front { width: 100%; height: 50%; inset-inline-start: -2%; bottom: 9%; scale: 1.14; }
+.mm-prod.is-back { width: 90%; height: 46%; inset-inline-end: -8%; top: auto; bottom: 37%; scale: 1.08; opacity: .96; }
+.mm-stage.is-one .mm-prod.is-front { width: 100%; height: 64%; inset-inline-start: 0; bottom: 12%; scale: 1.1; }
+.mm-stage-floor { left: 10%; right: 10%; bottom: 7%; height: 6%; }
+.mm-stage-glow { height: 45%; inset: auto -25% -14% -25%; }
+/* (nothing cut at the window's edges: wide products — a desk, a keyboard, an all-in-one — fit inside it) */
+.mm-prod.is-front { width: 92%; inset-inline-start: 4%; scale: 1.05; }
+.mm-prod.is-back { width: 82%; inset-inline-end: 2%; scale: 1; }
+.mm-stage.is-one .mm-prod.is-front { width: 90%; inset-inline-start: 5%; scale: 1; }
+.mm-stage-floor { bottom: 10%; }
