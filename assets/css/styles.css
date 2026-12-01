@@ -2622,3 +2622,8 @@ html.a11y-contrast .sbox { border: 2px solid #fff !important; }
 .mm-quick a { flex-direction: column; gap: 4px; padding: 8px 4px; font-size: .8rem; text-align: center; background: rgba(255, 255, 255, .03); }
 .mm-cat .badge-new { font-size: .62rem; padding: 1px 6px; }
 .mm-cat-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the quick links come after the columns in the page (for the keyboard), but sit under the categories on screen */
+.mm { grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "side main" "quick main"; }
+.mm-side { grid-area: side; }
+.mm-main { grid-area: main; }
+.mm-quick { grid-area: quick; background: #1D2027; border-inline-end: 1px solid rgba(255, 255, 255, .06); }
