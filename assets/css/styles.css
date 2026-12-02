@@ -2705,3 +2705,38 @@ html.a11y-contrast .sbox { border: 2px solid #fff !important; }
 .search-cat:hover { background: var(--red); color: #fff; }
 .search-cat:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .search-partial { margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: #FFF7E6; color: #6B4A00; font-size: .93rem; }
+
+/* Subcategory tiles on a page that has its products below (ציוד היקפי, מסכים…): low and side by side, the picture at
+   the side, so the first products are in view without scrolling (big tiles only on the department pages, is-hub) */
+.subcat-grid.is-row { gap: 12px; margin: 0 0 24px; }
+.subcat-grid.is-row .subcat-tile { flex-direction: row; align-items: center; min-height: 92px; border-radius: 16px; }
+.subcat-grid.is-row .subcat-tile:hover, .subcat-grid.is-row .subcat-tile:focus-visible { transform: translateY(-2px); }
+.subcat-grid.is-row .subcat-media { flex: none; width: 104px; height: 92px; }
+.subcat-grid.is-row .subcat-img { inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); }
+.subcat-grid.is-row .subcat-img-back { display: none; }
+.subcat-grid.is-row .subcat-media:has(.subcat-img-back) .subcat-img:not(.subcat-img-back) { transform: none; }
+.subcat-grid.is-row .subcat-tile:hover .subcat-img:not(.subcat-img-back) { transform: scale(1.06); }
+.subcat-grid.is-row .subcat-icon { width: 56px; height: 56px; border-radius: 16px; }
+.subcat-grid.is-row .subcat-icon svg { width: 26px; height: 26px; }
+.subcat-grid.is-row .subcat-text { flex: 1; min-width: 0; padding: 10px 8px 10px 54px; gap: 2px; }
+.subcat-grid.is-row .subcat-name { font-size: 1.05rem; }
+.subcat-grid.is-row .subcat-go { top: 50%; bottom: auto; left: 12px; width: 34px; height: 34px; margin-top: -17px; }
+.subcat-grid.is-row .subcat-tile:hover .subcat-go, .subcat-grid.is-row .subcat-tile:focus-visible .subcat-go { transform: translateX(-3px); }
+@media (max-width: 639px) {
+  .subcat-grid.is-row { gap: 8px; margin-bottom: 18px; }
+  .subcat-grid.is-row .subcat-tile { min-height: 68px; border-radius: 14px; }
+  .subcat-grid.is-row .subcat-media { width: 64px; height: 68px; }
+  .subcat-grid.is-row .subcat-img { inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+  .subcat-grid.is-row .subcat-icon { width: 42px; height: 42px; border-radius: 12px; }
+  .subcat-grid.is-row .subcat-text { padding: 8px 4px 8px 10px; }
+  .subcat-grid.is-row .subcat-name { font-size: .92rem; }
+  .subcat-grid.is-row .subcat-meta { font-size: .74rem; }
+}
+/* (as wide as their text needs: up to 4 to a row on a wide screen, not squeezed when there are only 2) */
+@media (min-width: 640px) { .subcat-grid.is-row { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); } }
+.subcat-grid.is-row .subcat-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 639px) {
+  .subcat-grid.is-row .subcat-media { width: 56px; }
+  .subcat-grid.is-row .subcat-meta { white-space: normal; }
+  .subcat-grid.is-row .subcat-name { font-size: .9rem; line-height: 1.2; }
+}
