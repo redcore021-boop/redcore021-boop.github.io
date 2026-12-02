@@ -2688,3 +2688,20 @@ html.a11y-contrast .sbox { border: 2px solid #fff !important; }
 /* a thin red line of light on the floor (like a shop shelf's edge light) */
 .mm-stage.is-dark::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: 10%; height: 2px; border-radius: 2px; z-index: 0;
   background: linear-gradient(90deg, transparent, rgba(255, 84, 104, .75), transparent); filter: blur(.5px); }
+
+/* Search suggestions: the categories that match, on top (an icon, the name in bold, "קטגוריה (n)") */
+.sbox-cat { grid-template-columns: 36px 1fr auto; padding-block: 7px; }
+.sbox-cat-ico { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--red-tint, #FDECEE); color: var(--red); }
+.sbox-cat .sbox-name { -webkit-line-clamp: 1; }
+.sbox-cat-in { color: var(--muted); font-weight: 400; font-size: .85rem; }
+.sbox-cat-tag { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.sbox-cat + .sbox-opt:not(.sbox-cat), .sbox-cat + .sbox-note { margin-top: 9px; position: relative; }
+.sbox-cat + .sbox-opt:not(.sbox-cat)::before, .sbox-cat + .sbox-note::before { content: ""; position: absolute; top: -5px; inset-inline: 10px; border-top: 1px solid var(--line); }
+.sbox-note { padding: 8px 10px 2px; font-size: .82rem; color: var(--muted); }
+/* the search page: the categories that match, as links */
+.search-cats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.search-cats-label { font-size: .9rem; color: var(--muted); font-weight: 600; }
+.search-cat { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--red-tint, #FDECEE); color: var(--red-dark, #B80D20); font-weight: 700; font-size: .9rem; text-decoration: none; }
+.search-cat:hover { background: var(--red); color: #fff; }
+.search-cat:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.search-partial { margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: #FFF7E6; color: #6B4A00; font-size: .93rem; }
