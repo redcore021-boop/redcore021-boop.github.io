@@ -1,0 +1,1 @@
+import{i as e,n as t}from"./jsx-runtime-DyZJNswf.js";var n=e(t(),1);function r(e){(0,n.useEffect)(()=>{document.title=`ניהול · ${e} | RedCore`},[e])}export{r as t};

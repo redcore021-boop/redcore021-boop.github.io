@@ -5,12 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0B0C0F" />
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <!-- speed: the site's data (products, categories, settings) is asked for now, with the code, not after it (SiteContext takes it).
+         On the home page, as soon as it arrives, the first banner's picture is asked for too (the biggest thing on the
+         first screen), in the size the screen needs: the same sizes as StoreTop's (utils/img.ts) -->
+    <script>
+      window.__rcBoot = fetch('/api/public/bootstrap', { credentials: 'include' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          try {
+            var hero = d && location.pathname === '/' && (d.banners || []).filter(function (b) { return b.placement === 'hero' && b.image; })[0];
+            var m = hero && /^\/?assets\/img\/(?!sized\/|cutouts\/)(.+)\.(jpe?g|png|webp)$/i.exec(hero.image);
+            if (m) {
+              var l = document.createElement('link'); var s = '/assets/img/sized/' + m[1];
+              l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high';
+              l.setAttribute('imagesrcset', s + '-480.webp 480w, ' + s + '-720.webp 720w, ' + s + '-960.webp 960w');
+              l.setAttribute('imagesizes', '(max-width: 640px) 82vw, 360px');
+              document.head.appendChild(l);
+            }
+          } catch (e) { /* only a head start */ }
+          return d;
+        })
+        .catch(function () { return null; });
+    </script>
     <link rel="preload" href="/assets/fonts/heebo-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/fonts.css" />
     <link rel="stylesheet" href="/assets/css/styles.css" />
     <link rel="stylesheet" href="/assets/css/tailwind.css" />
     <title>מועדפים | RedCore</title>
-    <script type="module" crossorigin src="/assets/index-DPv-CfC5.js"></script>
+    <script type="module" crossorigin src="/assets/index-AM2Njlj1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-DyZJNswf.js">
+    <link rel="modulepreload" crossorigin href="/assets/chunk-6KYCQHYJ-CEA6WS7R.js">
+    <link rel="modulepreload" crossorigin href="/assets/api-Dg8lQCB6.js">
+    <link rel="modulepreload" crossorigin href="/assets/format-DRe6Iq54.js">
+    <link rel="modulepreload" crossorigin href="/assets/img-t7WURBe6.js">
+    <link rel="modulepreload" crossorigin href="/assets/account-DYsocfuY.js">
+    <link rel="modulepreload" crossorigin href="/assets/AccountContext-B6RBXKXX.js">
+    <link rel="modulepreload" crossorigin href="/assets/Icon-DyimeiRJ.js">
+    <link rel="modulepreload" crossorigin href="/assets/Modal-CA6IF22g.js">
       <meta name="description" content="RedCore — הרכבת מחשבי גיימינג ועבודה בהתאמה אישית, מחשבים מוכנים במלאי, מכירת רכיבים ושירות טכני. ייעוץ אישי בוואטסאפ." />
     <meta property="og:title" content="מועדפים | RedCore" />
     <meta property="og:description" content="מחשב שנבנה בדיוק בשבילך: הרכבה, רכיבים, תיקונים ושדרוגים." />

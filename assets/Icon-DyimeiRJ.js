@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DyZJNswf.js";var t=e();function n({id:e,className:n=`w-5 h-5`}){return(0,t.jsx)(`svg`,{className:n,"aria-hidden":`true`,children:(0,t.jsx)(`use`,{href:`#${e}`})})}export{n as t};
