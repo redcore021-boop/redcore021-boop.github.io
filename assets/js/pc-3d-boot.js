@@ -83,7 +83,7 @@
             <span>מרכיבים את המחשב <b class="tabular" data-pct>0%</b></span>
             <span class="pc3d-bar" aria-hidden="true"><i data-bar></i></span>
           </div>
-          <p class="pc3d-hint" data-hint>${icon('i-refresh', 'w-3.5 h-3.5')}<span>גררו לסיבוב · צביטה לזום · לחצו על חלק</span></p>
+          <p class="pc3d-hint" data-hint>${icon('i-refresh', 'w-3.5 h-3.5')}<span>${window.matchMedia('(hover: none) and (pointer: coarse)').matches ? 'גררו לצדדים לסיבוב · לחצו על חלק' : 'גררו לסיבוב · צביטה לזום · לחצו על חלק'}</span></p>
           <div class="pc3d-tip" data-tip hidden></div>
           <div class="pc3d-card" data-card role="dialog" aria-label="פרטי החלק" hidden></div>
         </div>
