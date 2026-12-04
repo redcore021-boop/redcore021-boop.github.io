@@ -2852,3 +2852,19 @@ html.a11y-contrast .sbox { border: 2px solid #fff !important; }
   .pc3d-swatch::before { inset: -10px -5px; }
   .pc3d-btn.is-icon::before, .pc3d-expand::before { inset: -6px -3px; }
 }
+
+/* ===== ui-ux-pro-max review: touch targets (phones and tablets) =====
+   Buttons you tap with a finger get at least ~44px. Where the row has no room to grow (the phone header, the banner
+   dots), the look stays and an invisible hit area around each one grows instead, never into its neighbour. */
+@media (hover: none) and (pointer: coarse) {
+  .btn-sm { min-height: 44px; }
+  .header-main > div:last-child > button { position: relative; }
+  .header-main > div:last-child > .order-btn::before,
+  .header-main > div:last-child > button::before { content: ""; position: absolute; inset: -4px -2px; }
+  .toplink-chip { position: relative; }
+  .toplink-chip::before { content: ""; position: absolute; inset: -4px 0; }
+  .st-dots button, .st-dots .st-pause { position: relative; }
+  .st-dots button::before, .st-dots .st-pause::before { content: ""; position: absolute; inset: -10px -3px; }
+}
+/* a picture that opens larger says so */
+button.product-media { cursor: zoom-in; }
