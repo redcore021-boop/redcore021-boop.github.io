@@ -491,8 +491,10 @@ if (RC_SHARED) {
       </div>
       ${warns.length ? `<ul class="cfg-sum-warn">${warns.map((w) => `<li>${icon('i-alert', 'w-4 h-4')}${esc(w)}</li>`).join('')}</ul>` : ''}
       <div class="cfg-total"><span>עלות מפרט <span class="vat-note">כולל מע״מ</span></span><strong class="tabular">${shekel(total)}</strong></div>
-      <button type="button" class="btn btn-primary w-full" data-send ${complete ? '' : 'disabled aria-describedby="cfgSendHelp"'}>${icon('i-whatsapp')}שליחת המפרט להצעת מחיר</button>
-      <p id="cfgSendHelp" class="text-xs text-muted text-center mt-2">${complete ? 'נבדוק זמינות ונחזור אליכם עם מחיר סופי.' : `נשארו ${STEPS.length - chosenHw.length} רכיבי חובה לבחירה`}</p>
+      <button type="button" class="btn btn-primary w-full" data-add-order ${complete ? '' : 'disabled aria-describedby="cfgSendHelp"'}>${icon('i-plus')}הוספה להזמנה שלי</button>
+      <p class="cfg-added" role="status" data-added-status hidden></p>
+      <p id="cfgSendHelp" class="text-xs text-muted text-center mt-2">${complete ? 'המחשב נכנס כשורה אחת ל"ההזמנה שלי", יחד עם מוצרים אחרים מהחנות.' : `נשארו ${STEPS.length - chosenHw.length} רכיבי חובה לבחירה`}</p>
+      ${complete ? '<button type="button" class="cfg-send-link" data-send>או שליחת המפרט לבד להצעת מחיר בוואטסאפ</button>' : ''}
       <div class="cfg-share">
         <button type="button" class="btn btn-ghost" data-share ${chosenHw.length + chosenEx.length ? '' : 'disabled'}>${icon('i-share', 'w-4 h-4')}<span data-share-label>שיתוף ההרכבה</span></button>
         <button type="button" class="btn btn-ghost cfg-share-wa" data-share-wa ${chosenHw.length + chosenEx.length ? '' : 'disabled'} aria-label="שליחת ההרכבה לחבר בוואטסאפ">${icon('i-whatsapp', 'w-5 h-5')}</button>
@@ -740,6 +742,34 @@ if (RC_SHARED) {
     if (waBtn && !waBtn.disabled) {
       const total = root.querySelector('.cfg-total strong')?.textContent || '';
       window.open(`https://wa.me/?text=${encodeURIComponent(`תראו את המחשב שבניתי ב-RedCore (${total}):\n${shareUrl()}`)}`, '_blank', 'noopener');
+      return;
+    }
+
+    const addBtn = e.target.closest('[data-add-order]');
+    if (addBtn && !addBtn.disabled) {
+      // one line in the store's order list ("ההזמנה שלי"): the parts' ids (the server prices them again), what was shown,
+      // and the link that opens this build. The same build twice = quantity 2.
+      const st = state();
+      const keys = [...STEPS, ...EXTRAS].filter(({ key }) => sel[key]);
+      const hw = STEPS.filter(({ key }) => sel[key]).length;
+      const price = keys.reduce((n, { key }) => n + priceOf(key), 0) + (hw ? FEE : 0);
+      const parts = keys.map(({ key, label }) => [label, nameOf(key)]);
+      const short = ['cpu', 'gpu'].filter((k) => sel[k]).map((k) => sel[k].name).join(' · ');
+      const raw = JSON.stringify(st);
+      let h = 0; for (let i = 0; i < raw.length; i += 1) h = (h * 31 + raw.charCodeAt(i)) | 0;
+      const id = `build-${(h >>> 0).toString(36)}`;
+      const build = { state: st, name: `מחשב בהרכבה אישית${short ? ` (${short})` : ''}`, price, parts, link: shareUrl(), image: sel.case ? imgSrc('case', sel.case) : '' };
+      let lines = [];
+      try { lines = JSON.parse(localStorage.getItem('rc-order') || '[]') || []; } catch { lines = []; }
+      const found = lines.find((l) => l.id === id);
+      if (found) { found.qty = Math.min(20, (Number(found.qty) || 1) + 1); found.build = build; } else lines.push({ id, qty: 1, build });
+      try { localStorage.setItem('rc-order', JSON.stringify(lines)); } catch { /* storage blocked */ }
+      window.RCOrderCount?.();
+      const msg = root.querySelector('[data-added-status]');
+      if (msg) {
+        msg.innerHTML = `${icon('i-check', 'w-4 h-4')}<span>${found ? 'נוסף עוד אחד כזה' : 'המחשב נוסף להזמנה שלך'}. <a href="cart">להזמנה שלי</a></span>`;
+        msg.hidden = false;
+      }
       return;
     }
 

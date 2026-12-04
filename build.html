@@ -188,6 +188,7 @@
       var el = document.querySelector('[data-order-count]'); var a = document.querySelector('[data-order-link]');
       if (!el || !a) return; el.textContent = n; el.hidden = !n; a.setAttribute('aria-label', n ? 'ההזמנה שלי, ' + n + ' פריטים' : 'ההזמנה שלי');
     };
+    window.RCOrderCount = show; // the builder calls it after "הוספה להזמנה"
     show(); window.addEventListener('storage', show); window.addEventListener('pageshow', show);
   })();
 </script>

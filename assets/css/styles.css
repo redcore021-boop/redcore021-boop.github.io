@@ -1189,7 +1189,7 @@ dialog.sheet.admin-sheet { width: min(720px, 96vw); overflow-y: auto; }
 .pc-desk-points svg { flex-shrink: 0; margin-top: 3px; color: var(--red); }
 
 /* ===== Home: store top (categories sidebar + promo slider + promo cards) ===== */
-.st-grid { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 16px; }
+.st-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 
 .st-slider { position: relative; overflow: hidden; min-width: 0; border-radius: var(--radius-lg); min-height: 400px; background: var(--ink); }
 .st-track { display: flex; height: 100%; transition: transform 600ms var(--ease-out); }
@@ -2917,3 +2917,17 @@ button.product-media { cursor: zoom-in; }
 .frame-loading-spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--red); animation: frame-spin .8s linear infinite; }
 @keyframes frame-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .frame-loading-spin { animation-duration: 1.6s; } }
+/* a computer from the builder in "ההזמנה שלי": its parts fold under it */
+.order-build-ico { width: 72px; height: 54px; display: grid; place-items: center; flex-shrink: 0; border-radius: 10px; background: var(--soft); color: var(--red); }
+.order-build-parts { margin-top: 4px; font-size: .82rem; }
+.order-build-parts summary { cursor: pointer; color: var(--ink-2); font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+.order-build-parts ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 3px; color: var(--ink-2); }
+.order-build-parts li span { color: var(--muted); margin-inline-end: 6px; }
+.order-build-parts li span::after { content: ":"; }
+/* builder: "added to my order" and the plain WhatsApp request under it */
+.cfg-added { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--success-tint); color: var(--success); font-size: .9rem; font-weight: 600; }
+.cfg-added[hidden] { display: none; }
+.cfg-added svg { flex-shrink: 0; }
+.cfg-added a { text-decoration: underline; text-underline-offset: 3px; font-weight: 800; }
+.cfg-send-link { display: block; margin: 6px auto 0; min-height: 40px; padding: 0 8px; font-size: .85rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cfg-send-link:hover { color: var(--ink); }
