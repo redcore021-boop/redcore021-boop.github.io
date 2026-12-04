@@ -3001,3 +3001,7 @@ main h1, .section-head h2, .st-title, #build-title, #repairs-title, #about-title
 }
 /* Two cards per row on a phone: long model names (GIGABYTE GeForce RTX 5060 WINDFORCE OC 8G) ran five lines tall */
 @media (max-width: 639.98px) { .product-card h3 { font-size: .98rem; line-height: 1.3; } }
+/* Two cutouts on the dark menu: staggered, the back one up at the far side and the front one down at the near side, so
+   a tall front product (earbuds, a phone, a watch) no longer hides the one behind it */
+.mm-stage.is-dark:not(.is-one) .mm-prod.is-front { width: 78%; height: 47%; inset-inline-start: -2%; bottom: 10%; scale: 1; }
+.mm-stage.is-dark:not(.is-one) .mm-prod.is-back { width: 74%; height: 43%; inset-inline-end: -2%; top: auto; bottom: 47%; scale: 1; opacity: 1; }
