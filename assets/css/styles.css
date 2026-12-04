@@ -2571,6 +2571,10 @@ html.a11y-contrast .sbox { border: 2px solid #fff !important; }
    frame like our own 4:3 photos), on white, with a little air around them */
 .product-card .product-media:has(img[src*="/products/import/"]) { background: #fff; }
 .product-card .product-media img[src*="/products/import/"] { object-fit: contain; padding: 14px 18px; }
+/* Every maker shot on white (parts, phones, laptops, monitors): shown whole too. Filling the square frame cut a wide
+   graphics card or keyboard at its ends; on white the frame still looks full. (Only our own build photos fill it.) */
+.product-card .product-media:has(img[src*="/img/parts/"], img[src*="/img/apple/"], img[src*="/img/brands/"], img[src*="/img/monitors/"], img[src*="/img/products/"]) { background: #fff; }
+.product-card .product-media img:is([src*="/img/parts/"], [src*="/img/apple/"], [src*="/img/brands/"], [src*="/img/monitors/"], [src*="/img/products/"]) { object-fit: contain; padding: 10px; }
 .product-page-media:has(img[src*="/products/import/"]) { background: #fff; }
 .product-page-media img[src*="/products/import/"] { object-fit: contain; padding: 28px; max-height: 560px; }
 
@@ -2995,3 +2999,5 @@ main h1, .section-head h2, .st-title, #build-title, #repairs-title, #about-title
   .st-grid.has-tiles .st-tiles.tiles-2 .st-tile-text { font-size: .8rem; line-height: 1.35; }
   .st-grid.has-tiles .st-tiles.tiles-2 .st-tile-go { font-size: .84rem; }
 }
+/* Two cards per row on a phone: long model names (GIGABYTE GeForce RTX 5060 WINDFORCE OC 8G) ran five lines tall */
+@media (max-width: 639.98px) { .product-card h3 { font-size: .98rem; line-height: 1.3; } }
