@@ -802,7 +802,9 @@ footer nav a, footer li a, .slim-footer a, .hx-wa { display: inline-flex; align-
 
 /* React product cards: same-size images in one line, whatever the photo's own shape */
 .product-card .product-media { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--soft); cursor: zoom-in; padding: 0; border: 0; }
-.product-card .product-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+/* contain: the whole product shows whatever the photo's shape (most are 4:3 like the box, so nothing changes for them;
+   portrait or square photos used to lose their top and bottom) */
+.product-card .product-media img { width: 100%; height: 100%; object-fit: contain; transition: transform 600ms var(--ease-out); }
 .product-card:hover .product-media img { transform: scale(1.04); }
 .product-card .stock-badge { position: absolute; top: 10px; inset-inline-start: 10px; font-size: .75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--success-tint); color: var(--success); }
 .product-card .stock-badge.status-hot { background: var(--red); color: #fff; }
@@ -1207,7 +1209,8 @@ html.a11y-motion .st-track { transition: none; }
 .st-ends { font-size: .85rem; opacity: .75; }
 .st-media { position: relative; z-index: 1; height: 100%; display: grid; place-items: center; }
 .st-media img { max-height: 330px; width: 100%; object-fit: contain; border-radius: 14px; }
-.st-slide.is-dark .st-media img { object-fit: cover; max-height: 320px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+/* (the whole picture at its own shape, never cropped: a tall PC photo used to show only a strip of its middle) */
+.st-slide.is-dark .st-media img { object-fit: contain; width: auto; max-width: 100%; max-height: 320px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
 .st-art { position: relative; z-index: 1; display: grid; place-items: center; height: 100%; color: rgba(255,255,255,.18); }
 .st-art svg { width: min(240px, 60%); height: auto; aspect-ratio: 1; stroke-width: 1.2; }
 .st-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--ink); box-shadow: 0 6px 20px -8px rgba(0,0,0,.5); cursor: pointer; }
@@ -1523,7 +1526,8 @@ details.adv[open] > summary { margin-bottom: 4px; }
   .subcat-tile, .subcat-img, .subcat-go { transition: none; }
   .subcat-tile:hover { transform: none; }
 }
-.subcat-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 520ms var(--ease-out); }
+/* (contain: the whole photo, whatever its shape; a wide parts photo lost its sides, a tall PC photo its top and bottom) */
+.subcat-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform 520ms var(--ease-out); }
 .subcat-tile:hover .subcat-photo { transform: scale(1.05); }
 .subcat-icon { width: 84px; height: 84px; display: grid; place-items: center; border-radius: 24px; background: #fff; color: var(--red); box-shadow: 0 10px 24px -14px rgba(229, 19, 43, .55), inset 0 0 0 1px var(--line);
   transition: transform var(--dur) var(--ease-out), background var(--dur) ease, color var(--dur) ease; }
@@ -1540,7 +1544,7 @@ details.adv[open] > summary { margin-bottom: 4px; }
 .subcat-grid.is-hub .subcat-media { height: 200px; }
 @media (max-width: 639px) {
   .subcat-grid.is-hub { gap: 10px; }
-  .subcat-grid.is-hub .subcat-media { height: 130px; }
+  .subcat-grid.is-hub .subcat-media { height: 160px; }
 }
 
 /* Shop by brand: a slowly sliding row of logos (phones, laptops, tablets, watches) */
@@ -2508,9 +2512,10 @@ html.a11y-contrast .sbox { border: 2px solid #fff !important; }
 .model-art[data-art]:empty::before, .model-art[data-model-art]:empty::before { content: ""; display: block; aspect-ratio: 420 / 280; }
 .model-art:empty:not([data-art]):not([data-model-art]) { display: none; }
 @media (max-width: 767.98px) {
-  /* phones: a compact banner so the products start sooner (picture 170px, text two lines) */
-  .st-slide.is-dark .st-media:has(img) { min-height: 170px; }
-  .st-slide .st-media img, .st-slide.is-dark .st-media img { max-height: 170px; }
+  /* phones: a compact banner so the products start sooner (picture 170px, a dark slide's whole photo 200px, text two lines) */
+  .st-slide.is-dark .st-media:has(img) { min-height: 200px; }
+  .st-slide .st-media img { max-height: 170px; }
+  .st-slide.is-dark .st-media img { max-height: 200px; }
   .st-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
 
@@ -2946,3 +2951,7 @@ button.product-media { cursor: zoom-in; }
 .desk-landing { transition: opacity .2s ease; }
 .desk-landing.is-loading { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .desk-landing { transition: none; } }
+
+/* the PC builder's header on a small phone (under 380px): "חזרה לחנות" shows as its arrow only (the words stay for
+   screen readers), so the header fits and the page doesn't move sideways */
+@media (max-width: 379.98px) { .back-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
