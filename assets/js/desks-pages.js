@@ -1,7 +1,8 @@
 // RedCore — category pages (desks.html, pc-desks.html): illustrations, options catalog,
 // "from" price and the three ready-made built-in-PC models. Everything is read from desk-config.js.
-// waits for the live parts from the server (parts-live.js), then starts
-(window.RC_LIVE || Promise.resolve()).then(() => {
+// waits for the live parts from the server (parts-live.js), then starts. The React site (window.RC_SPA) loads this once and
+// calls RCDesksPages() each time it shows one of these pages; a page opened on its own runs it right away.
+window.RCDesksPages = () => (window.RC_LIVE || Promise.resolve()).then(() => {
   const CFG = window.RC_DESK;
   const P = window.RCDeskPreview;
   const D = window.RCDesk;
@@ -44,7 +45,7 @@
       <article class="card p-6">
         <h3 class="text-lg font-bold">תוספות</h3>
         <ul class="spec-list mt-4">${CFG.extras.map((e) => `<div><dt>${esc(e.label)}</dt><dd>+${D.shekel(e.price)}${e.perCmWidth ? ' + לפי רוחב' : ''}</dd></div>`).join('')}</ul>
-        <a href="desk-builder.html" class="btn btn-primary w-full mt-6">בנה את השולחן שלך</a>
+        <a href="/desk-builder" class="btn btn-primary w-full mt-6">בנה את השולחן שלך</a>
       </article>`;
     cat.querySelectorAll('[data-style]').forEach((e) => { e.style.cssText = e.dataset.style; }); // data-style: inline style attributes are blocked by the CSP
   }
@@ -90,3 +91,4 @@
     });
   }
 });
+if (!window.RC_SPA) window.RCDesksPages();
