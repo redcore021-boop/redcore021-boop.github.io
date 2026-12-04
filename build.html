@@ -36,6 +36,7 @@
     <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 13H6.2z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
@@ -85,7 +86,9 @@
     <div class="ms-auto flex items-center gap-2">
       <a href="tel:+972525956062" class="hidden md:flex items-center gap-2 px-2 min-h-[40px] text-sm"><svg class="w-5 h-5 text-brand" aria-hidden="true"><use href="#i-phone"/></svg><span class="font-bold tabular" dir="ltr">052-595-6062</span></a>
       <a href="https://wa.me/972525956062?text=%D7%94%D7%99%D7%99%20RedCore%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%91%D7%A0%D7%99%D7%99%D7%AA%20%D7%9E%D7%97%D7%A9%D7%91" target="_blank" rel="noopener" class="btn btn-ghost btn-sm hidden sm:inline-flex"><svg class="w-4 h-4 text-[#25D366]" aria-hidden="true"><use href="#i-whatsapp"/></svg>עזרה בבחירה</a>
-      <a href="index.html" class="btn btn-ghost btn-sm" aria-label="סגירה וחזרה לחנות"><svg class="w-4 h-4" aria-hidden="true"><use href="#i-x"/></svg><span class="hidden sm:inline">חזרה לחנות</span></a>
+      <!-- the store's order list stays one tap away (opens the side panel in the store) -->
+      <a href="cart" class="btn btn-ghost btn-sm relative" data-order-link aria-label="ההזמנה שלי"><svg class="w-5 h-5" aria-hidden="true"><use href="#i-bag"/></svg><span class="hidden md:inline">ההזמנה שלי</span><span class="order-count tabular" data-order-count hidden></span></a>
+      <a href="index.html" class="btn btn-ghost btn-sm"><svg class="w-4 h-4" aria-hidden="true"><use href="#i-chev-r"/></svg>חזרה לחנות</a>
     </div>
   </div>
 </header>
@@ -105,6 +108,7 @@
         <button type="button" class="cfg-preset" data-preset="high" aria-pressed="false"><span>עוצמתי</span><small>1440p אולטרה / 4K</small></button>
         <button type="button" class="cfg-preset" data-preset="ultra" aria-pressed="false"><span>ללא פשרות</span><small>4K</small></button>
       </div>
+      <p class="cfg-preset-status w-full" role="status" aria-live="polite" data-preset-status hidden></p>
     </div>
 
     <div class="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-6 items-start">
@@ -176,5 +180,16 @@
 <script src="assets/js/configurator.js" defer></script>
 <script src="assets/js/pc-3d-boot.js" defer></script>
 <script src="assets/js/frame-links.js"></script>
+<script>
+  // how many items are in the store's order list (same browser storage as the store)
+  (function () {
+    var show = function () {
+      var n = 0; try { (JSON.parse(localStorage.getItem('rc-order') || '[]') || []).forEach(function (l) { n += Number(l.qty) || 0; }); } catch (e) {}
+      var el = document.querySelector('[data-order-count]'); var a = document.querySelector('[data-order-link]');
+      if (!el || !a) return; el.textContent = n; el.hidden = !n; a.setAttribute('aria-label', n ? 'ההזמנה שלי, ' + n + ' פריטים' : 'ההזמנה שלי');
+    };
+    show(); window.addEventListener('storage', show); window.addEventListener('pageshow', show);
+  })();
+</script>
 </body>
 </html>

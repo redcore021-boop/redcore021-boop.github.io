@@ -703,7 +703,19 @@ if (RC_SHARED) {
     }
 
     const preset = e.target.closest('[data-preset]');
-    if (preset) { applyPreset(preset.dataset.preset); notify(''); render(); return; }
+    if (preset) {
+      applyPreset(preset.dataset.preset); notify(''); render();
+      // say what just happened (the parts change further down the page, often out of view on a phone)
+      const st = document.querySelector('[data-preset-status]');
+      const pr = PRESETS.find((x) => x.id === preset.dataset.preset);
+      if (st && pr) {
+        const total = root.querySelector('.cfg-total strong')?.textContent || '';
+        st.textContent = `נבחרה תבנית "${preset.querySelector('span')?.textContent || pr.label || ''}"${total ? `: סה״כ ${total}` : ''}. אפשר להחליף כל רכיב למטה.`;
+        st.hidden = false;
+        clearTimeout(st._t); st._t = setTimeout(() => { st.hidden = true; }, 6000);
+      }
+      return;
+    }
 
     if (e.target.closest('[data-reset]')) {
       ALL.forEach(({ key }) => delete sel[key]);
