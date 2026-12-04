@@ -799,10 +799,11 @@ mark.fill { background: #FFE58A; color: #3D2E00; padding: 0 4px; border-radius: 
 footer nav a, footer li a, .slim-footer a, .hx-wa { display: inline-flex; align-items: center; min-height: 24px; }
 
 /* React product cards: same-size images in one line, whatever the photo's own shape */
-.product-card .product-media { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--soft); cursor: zoom-in; padding: 0; border: 0; }
-/* contain: the whole product shows whatever the photo's shape (most are 4:3 like the box, so nothing changes for them;
-   portrait or square photos used to lose their top and bottom) */
-.product-card .product-media img { width: 100%; height: 100%; object-fit: contain; transition: transform 600ms var(--ease-out); }
+.product-card .product-media { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: var(--soft); cursor: zoom-in; padding: 0; border: 0; }
+/* square frame, photo fills it (cover): the computer photos are portrait (3:4) or landscape (4:3), so a square trims only
+   a little from each side's edges and every card's picture is the same full frame. Product shots on white (imported parts)
+   keep contain (rule further down) */
+.product-card .product-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
 .product-card:hover .product-media img { transform: scale(1.04); }
 .product-card .stock-badge { position: absolute; top: 10px; inset-inline-start: 10px; font-size: .75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--success-tint); color: var(--success); }
 .product-card .stock-badge.status-hot { background: var(--red); color: #fff; }
@@ -2965,3 +2966,6 @@ button.product-media { cursor: zoom-in; }
 /* the PC builder's header on a small phone (under 380px): "חזרה לחנות" shows as its arrow only (the words stay for
    screen readers), so the header fits and the page doesn't move sideways */
 @media (max-width: 379.98px) { .back-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+/* photos whose computer is off-centre: the square frame keeps the computer, not the middle of the photo */
+.product-card .product-media img[src*="build-white-5070"] { object-position: 100% 50%; }
