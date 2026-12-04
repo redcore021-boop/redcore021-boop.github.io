@@ -69,7 +69,7 @@ window.RCDesksPages = () => (window.RC_LIVE || Promise.resolve()).then(() => {
           <p class="text-xs text-muted">מחיר משוער כולל שולחן, רכיבים, תאורה, הרכבה ומע״מ</p>
           <div class="mt-3 grid grid-cols-2 gap-2">
             <button type="button" class="btn btn-primary btn-sm" data-model-order="${m.id}">שלח הזמנה</button>
-            <a class="btn btn-ghost btn-sm" href="pc-desk-builder.html?model=${m.id}">התאמה אישית</a>
+            <a class="btn btn-ghost btn-sm" href="/pc-desk-builder?model=${m.id}">התאמה אישית</a>
           </div>
         </div>
       </article>`;

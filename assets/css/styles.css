@@ -2931,3 +2931,11 @@ button.product-media { cursor: zoom-in; }
 .cfg-added a { text-decoration: underline; text-underline-offset: 3px; font-weight: 800; }
 .cfg-send-link { display: block; margin: 6px auto 0; min-height: 40px; padding: 0 8px; font-size: .85rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .cfg-send-link:hover { color: var(--ink); }
+
+/* Desk builders inside the site's layout (DeskLandingPage): the side preview sticks under the site's taller header
+   (117px once scrolled), and on phones the bottom price bar keeps the floating buttons and the page end clear */
+@media (min-width: 1024px) { .desk-landing .desk-aside { top: 133px; max-height: calc(100vh - 149px); } }
+@media (max-width: 1023px) {
+  body:has(.desk-landing .cfg-bar) .wa-float { bottom: 84px; }
+  body:has(.desk-landing .cfg-bar) { padding-bottom: 84px; }
+}
