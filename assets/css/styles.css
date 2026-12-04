@@ -2939,3 +2939,10 @@ button.product-media { cursor: zoom-in; }
   body:has(.desk-landing .cfg-bar) .wa-float { bottom: 84px; }
   body:has(.desk-landing .cfg-bar) { padding-bottom: 84px; }
 }
+
+/* Desk pages: until their scripts have filled the content in, a quiet "טוען…" instead of empty boxes */
+.desk-landing-wrap { position: relative; min-height: 60vh; }
+.desk-loading { position: absolute; inset-inline: 0; top: 0; z-index: 2; display: grid; justify-items: center; gap: 12px; padding-top: 18vh; color: var(--muted); font-weight: 600; }
+.desk-landing { transition: opacity .2s ease; }
+.desk-landing.is-loading { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .desk-landing { transition: none; } }
