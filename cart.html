@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0C0F" />
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <!-- speed: the site's data (products, categories, settings) is asked for now, with the code, not after it (SiteContext takes it).
+         On the home page, as soon as it arrives, the first banner's picture is asked for too (the biggest thing on the
+         first screen), in the size the screen needs: the same sizes as StoreTop's (utils/img.ts) -->
+    <script>
+      window.__rcBoot = fetch('/api/public/bootstrap', { credentials: 'include' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          try {
+            var hero = d && location.pathname === '/' && (d.banners || []).filter(function (b) { return b.placement === 'hero' && b.image; })[0];
+            var m = hero && /^\/?assets\/img\/(?!sized\/|cutouts\/)(.+)\.(jpe?g|png|webp)$/i.exec(hero.image);
+            if (m) {
+              var l = document.createElement('link'); var s = '/assets/img/sized/' + m[1];
+              l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high';
+              l.setAttribute('imagesrcset', s + '-240.webp 240w, ' + s + '-480.webp 480w, ' + s + '-720.webp 720w, ' + s + '-960.webp 960w');
+              l.setAttribute('imagesizes', hero.theme === 'dark' ? '(max-width: 640px) 56vw, 360px' : '(max-width: 640px) 82vw, 360px');
+              document.head.appendChild(l);
+            }
+          } catch (e) { /* only a head start */ }
+          return d;
+        })
+        .catch(function () { return null; });
+    </script>
+    <link rel="preload" href="/assets/fonts/heebo-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <style>@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:400;src:url(/assets/fonts/heebo-hebrew-400-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:400;src:url(/assets/fonts/heebo-latin-400-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:500;src:url(/assets/fonts/heebo-hebrew-500-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:500;src:url(/assets/fonts/heebo-latin-500-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:600;src:url(/assets/fonts/heebo-hebrew-600-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:600;src:url(/assets/fonts/heebo-latin-600-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:700;src:url(/assets/fonts/heebo-hebrew-700-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:700;src:url(/assets/fonts/heebo-latin-700-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:500;src:url(/assets/fonts/rubik-hebrew-500-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:500;src:url(/assets/fonts/rubik-latin-500-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:600;src:url(/assets/fonts/rubik-hebrew-600-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:600;src:url(/assets/fonts/rubik-latin-600-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:700;src:url(/assets/fonts/rubik-hebrew-700-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:700;src:url(/assets/fonts/rubik-latin-700-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:800;src:url(/assets/fonts/rubik-hebrew-800-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:800;src:url(/assets/fonts/rubik-latin-800-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Karantina;font-style:normal;font-display:swap;font-weight:700;src:url(/assets/fonts/karantina-hebrew-700-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Karantina;font-style:normal;font-display:swap;font-weight:700;src:url(/assets/fonts/karantina-latin-700-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+    <link rel="stylesheet" href="/assets/css/styles.css?v=0b748375" />
+    <link rel="stylesheet" href="/assets/css/tailwind.css?v=18542ff9" />
+    <title>RedCore | מחשבים, גיימינג וסלולר</title>
+    <script type="module" crossorigin src="/assets/index-BDtASSKM.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-DyZJNswf.js">
+    <link rel="modulepreload" crossorigin href="/assets/chunk-6KYCQHYJ-CEA6WS7R.js">
+    <link rel="modulepreload" crossorigin href="/assets/api-1YOQP3BU.js">
+    <link rel="modulepreload" crossorigin href="/assets/format-C7s7BauV.js">
+    <link rel="modulepreload" crossorigin href="/assets/img-Dzg5Mk_1.js">
+    <link rel="modulepreload" crossorigin href="/assets/account-DYsocfuY.js">
+    <link rel="modulepreload" crossorigin href="/assets/AccountContext-B6RBXKXX.js">
+    <link rel="modulepreload" crossorigin href="/assets/Icon-DyimeiRJ.js">
+    <link rel="modulepreload" crossorigin href="/assets/Modal-CA6IF22g.js">
+      <meta name="description" content="RedCore — הרכבת מחשבי גיימינג ועבודה בהתאמה אישית, מחשבים מוכנים במלאי, מכירת רכיבים ושירות טכני. ייעוץ אישי בוואטסאפ." />
+    <meta property="og:title" content="RedCore | מחשבי גיימינג בהתאמה אישית" />
+    <meta property="og:description" content="מחשב שנבנה בדיוק בשבילך: הרכבה, רכיבים, תיקונים ושדרוגים." />
+    <meta property="og:image" content="https://redcore021-boop.github.io/assets/img/hero-frost.webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="he_IL" />
+    <script>window.RC_STATIC = true;</script>
+    <link rel="canonical" href="https://redcore021-boop.github.io/cart" />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body class="home">
+    <div id="root"></div>
+  </body>
+</html>
