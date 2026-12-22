@@ -3,6 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- iPhone / iPad: Safari zooms into a text field when it is tapped (the search) and stays zoomed. maximum-scale stops
+         that zoom; on iPhone and iPad the person can still zoom with two fingers (Safari ignores it for that). Only there:
+         on Android it would block zooming with two fingers too -->
+    <script>
+      if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+        document.querySelector('meta[name=viewport]').content = 'width=device-width, initial-scale=1, maximum-scale=1';
+    </script>
     <meta name="theme-color" content="#0B0C0F" />
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
     <!-- speed: the site's data (products, categories, settings) is asked for now, with the code, not after it (SiteContext takes it).

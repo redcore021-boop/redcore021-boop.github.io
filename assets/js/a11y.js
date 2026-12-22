@@ -1,6 +1,14 @@
 // RedCore — accessibility menu (תפריט נגישות).
 // Self-contained: injects its own button + panel, so any page only needs <script src="assets/js/a11y.js" defer>.
 // Settings persist per visitor in localStorage (falls back gracefully when storage is blocked).
+
+// iPhone / iPad: no zoom into a text field when it is tapped (the search). Two-finger zoom still works there; not on
+// Android, where maximum-scale would block two-finger zoom too. (The React pages do the same in index.html.)
+(function () {
+  var m = document.querySelector('meta[name=viewport]');
+  if (m && (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)))
+    m.content = 'width=device-width, initial-scale=1, maximum-scale=1';
+})();
 (() => {
   // phones and tablets: the round buttons step aside while they would sit on something to press (a product's button),
   // and come back once it has scrolled past. Only a class on <body>: the page scrolls by itself, as always.
