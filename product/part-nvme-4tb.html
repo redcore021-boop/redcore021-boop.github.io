@@ -34,12 +34,34 @@
         })
         .catch(function () { return null; });
     </script>
+    <!-- speed: the desk pages (DeskLandingPage.tsx) wait for their content (pages/*.html) and their scripts, which used to be
+         asked for only once the site's code had run (~2 s on a phone). Asked for now instead, side by side with the code.
+         (The lists are the same as PAGES in DeskLandingPage.tsx; the page takes the content from __rcDeskPage) -->
+    <script>
+      (function () {
+        var P = {
+          'desks': ['desk-config', 'desk-preview', 'desk-builder', 'desks-pages'],
+          'pc-desks': ['components', 'parts-live', 'desk-config', 'desk-preview', 'desk-builder', 'pc-desk-builder', 'order', 'desks-pages'],
+          'desk-builder': ['desk-config', 'desk-preview', 'order', 'desk-builder', 'desk-3d-boot'],
+          'pc-desk-builder': ['components', 'parts-live', 'desk-config', 'desk-preview', 'order', 'desk-builder', 'pc-desk-builder']
+        };
+        var page = location.pathname.replace(/^\/|\.html$/g, '');
+        if (!P[page]) return;
+        var file = '/pages/' + page + '.html';
+        window.__rcDeskPage = { file: file, text: fetch(file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }) };
+        window.__rcDeskPage.text.catch(function () {});
+        P[page].forEach(function (s) {
+          var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = '/assets/js/' + s + '.js';
+          document.head.appendChild(l);
+        });
+      })();
+    </script>
     <link rel="preload" href="/assets/fonts/heebo-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <style>@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:400;src:url(/assets/fonts/heebo-hebrew-400-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:400;src:url(/assets/fonts/heebo-latin-400-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:500;src:url(/assets/fonts/heebo-hebrew-500-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:500;src:url(/assets/fonts/heebo-latin-500-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:600;src:url(/assets/fonts/heebo-hebrew-600-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:600;src:url(/assets/fonts/heebo-latin-600-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:700;src:url(/assets/fonts/heebo-hebrew-700-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Heebo;font-style:normal;font-display:swap;font-weight:700;src:url(/assets/fonts/heebo-latin-700-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:500;src:url(/assets/fonts/rubik-hebrew-500-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:500;src:url(/assets/fonts/rubik-latin-500-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:600;src:url(/assets/fonts/rubik-hebrew-600-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:600;src:url(/assets/fonts/rubik-latin-600-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:700;src:url(/assets/fonts/rubik-hebrew-700-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:700;src:url(/assets/fonts/rubik-latin-700-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:800;src:url(/assets/fonts/rubik-hebrew-800-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Rubik;font-style:normal;font-display:swap;font-weight:800;src:url(/assets/fonts/rubik-latin-800-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Karantina;font-style:normal;font-display:swap;font-weight:700;src:url(/assets/fonts/karantina-hebrew-700-normal.woff2)format("woff2");unicode-range:U+307-308,U+590-5FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:Karantina;font-style:normal;font-display:swap;font-weight:700;src:url(/assets/fonts/karantina-latin-700-normal.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-    <link rel="stylesheet" href="/assets/css/styles.css?v=2d6b0a47" />
-    <link rel="stylesheet" href="/assets/css/tailwind.css?v=728a5d18" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=9969d323" />
+    <link rel="stylesheet" href="/assets/css/tailwind.css?v=4a1f4dfc" />
     <title>Samsung 990 EVO Plus 4TB | RedCore</title>
-    <script type="module" crossorigin src="/assets/index-C5c2OWbi.js"></script>
+    <script type="module" crossorigin src="/assets/index-DL1fNpXh.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-DzELr7eJ.js">
     <link rel="modulepreload" crossorigin href="/assets/api-B8vrxBY-.js">
     <link rel="modulepreload" crossorigin href="/assets/SiteContext-m-0dZyB2.js">
@@ -49,7 +71,7 @@
     <link rel="modulepreload" crossorigin href="/assets/img-D66So4wM.js">
     <link rel="modulepreload" crossorigin href="/assets/Modal--LLa_3Pn.js">
     <link rel="modulepreload" crossorigin href="/assets/categories-qheGVx6S.js">
-    <link rel="modulepreload" crossorigin href="/assets/OrderDrawer-BPAs0HsG.js">
+    <link rel="modulepreload" crossorigin href="/assets/OrderDrawer-D-F4hvIq.js">
       <meta name="description" content="Samsung 990 EVO Plus 4TB: הרבה מקום למשחקים" />
     <meta property="og:title" content="Samsung 990 EVO Plus 4TB | RedCore" />
     <meta property="og:description" content="Samsung 990 EVO Plus 4TB: הרבה מקום למשחקים" />
