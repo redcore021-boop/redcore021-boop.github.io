@@ -113,8 +113,14 @@
         <span><small>עלות מפרט</small><b class="tabular" data-total>₪0</b></span>
         <a href="#" class="btn btn-primary btn-sm" data-to-summary>לסיכום ושליחה</a>
       </div>
-    </section>`;
+    </section>
+    <button type="button" class="cfg-jump" data-jump>${icon('i-chev-d', 'w-4 h-4')}<span>לבחירת רכיבים</span></button>`;
   grid.insertBefore(side, summary);
+  // phones: the parts list is under the tall 3D view; a shortcut down to it (shown by the CSS on phones only)
+  side.querySelector('[data-jump]').addEventListener('click', () => {
+    const to = document.getElementById('grpHw');
+    if (to) to.closest('section').scrollIntoView({ block: 'start' });
+  });
   main.appendChild(summary);
   grid.classList.add('has-3d');
 
