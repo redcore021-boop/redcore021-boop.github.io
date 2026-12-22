@@ -1,5 +1,6 @@
 // RedCore — desks: ONE settings file for the desk configurators (desk-builder.html, pc-desk-builder.html)
-// and the category pages. ALL PRICES ARE SAMPLES (₪) — change them here and everything updates.
+// and the category pages. The prices are edited in the admin ("מחירי שולחנות"): the site puts them in window.RC_DESK_LIVE
+// (see the end of this file). What is written here is only the fallback.
 //
 // Price formula:  base + width(cm) × perCmWidth + depth(cm) × perCmDepth
 //                 + material + shape (+ L-arm cm × perCmArm) + height type + extras
@@ -83,3 +84,11 @@ window.RC_DESK = {
     ],
   },
 };
+
+// the settings from the admin, when they are all there
+(() => {
+  const L = window.RC_DESK_LIVE;
+  const full = (list, n = 1) => Array.isArray(list) && list.length >= n;
+  if (L && L.pricing && L.dims && L.productionDays && [L.height, L.shapes, L.materials, L.legColors].every((l) => full(l)) && Array.isArray(L.extras)
+    && L.pcDesk && L.pcDesk.limits && L.pcDesk.chassis && full(L.pcDesk.lighting, 2) && full(L.pcDesk.models, 2)) window.RC_DESK = L;
+})();

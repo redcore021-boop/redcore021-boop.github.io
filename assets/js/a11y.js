@@ -2,6 +2,40 @@
 // Self-contained: injects its own button + panel, so any page only needs <script src="assets/js/a11y.js" defer>.
 // Settings persist per visitor in localStorage (falls back gracefully when storage is blocked).
 (() => {
+  // phones and tablets: the round buttons step aside while they would sit on something to press (a product's button),
+  // and come back once it has scrolled past. Only a class on <body>: the page scrolls by itself, as always.
+  const fabsAway = () => {
+    const phone = window.matchMedia('(max-width: 1023px)');
+    const FABS = '.wa-float, .a11y-fab, .a11y-panel';
+    const PRESS = 'button, .btn, input, select, textarea, summary, [role="button"]';
+    // a button (or a link that looks like one) under a round button, at its own place (offsetLeft/Top ignore the slide away)
+    const covers = (f) => {
+      const x = f.offsetLeft, y = f.offsetTop, w = f.offsetWidth, h = f.offsetHeight;
+      return [[.5, .5], [.5, .06], [.5, .94], [.06, .5], [.94, .5], [.2, .2], [.8, .2], [.2, .8], [.8, .8]].some(([a, b]) => {
+        const under = document.elementsFromPoint(x + w * a, y + h * b).find((el) => !el.closest(FABS));
+        return Boolean(under && under.closest(PRESS));
+      });
+    };
+    let queued = false;
+    const check = () => {
+      queued = false;
+      const open = document.querySelector('#a11yOpen[aria-expanded="true"]');
+      const held = document.activeElement?.closest('.wa-float, .a11y-fab');
+      const away = phone.matches && !open && !held && [...document.querySelectorAll('.wa-float, .a11y-fab')].some(covers);
+      document.body.classList.toggle('fabs-away', away);
+    };
+    const soon = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+    const seen = new MutationObserver(soon);
+    seen.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-expanded'] });
+    window.addEventListener('scroll', soon, { passive: true });
+    window.addEventListener('resize', soon);
+    document.addEventListener('focusin', soon);
+    document.addEventListener('focusout', soon);
+    soon();
+    return () => { seen.disconnect(); window.removeEventListener('scroll', soon); window.removeEventListener('resize', soon); document.removeEventListener('focusin', soon); document.removeEventListener('focusout', soon); document.body.classList.remove('fabs-away'); };
+  };
+  fabsAway();
+
   const KEY = 'rc-a11y';
   const FONT_STEPS = [100, 112, 125, 140, 160];
   const TOGGLES = [

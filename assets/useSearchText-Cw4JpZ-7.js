@@ -1,0 +1,1 @@
+import{_ as e,m as t}from"./jsx-runtime-DzELr7eJ.js";var n=e(t(),1);function r(e,t){let[r,i]=(0,n.useState)(e);return(0,n.useEffect)(()=>{e||i(``)},[e]),[r,(0,n.useCallback)(e=>{i(e),t(e)},[t])]}export{r as t};

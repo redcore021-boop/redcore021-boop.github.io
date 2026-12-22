@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DzELr7eJ.js";var t=e();function n({children:e}){return(0,t.jsx)(`kbd`,{dir:`ltr`,className:`inline-block min-w-[1.75rem] text-center font-mono text-xs font-bold px-1.5 py-0.5 rounded-md border border-b-2 border-[var(--line)] bg-white text-[var(--ink-2)]`,children:e})}export{n as t};

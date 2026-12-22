@@ -1,0 +1,2 @@
+import{i as e}from"./purchaseOrdersApi-DgR0sfhm.js";var t=(e,t,n)=>[`שלום ${e.split(` `)[0]}, הזמנה ${t} יצאה אליך.`,...n.shipping_company?[`חברת משלוחים: ${n.shipping_company}`]:[],...n.tracking_number?[`מספר מעקב: ${n.tracking_number}`]:[]].join(`
+`),n=(t,n)=>`https://wa.me/${e(t)}?text=${encodeURIComponent(n)}`;export{n,t};

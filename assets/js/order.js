@@ -4,8 +4,8 @@
 // (no personal fields, WhatsApp only). Both modes require consent to the terms + privacy policy (never pre-checked);
 // custom: true (made-to-order desks) adds a required acknowledgement of the cancellation exception.
 (() => {
-  const WA = '972525956062';
-  const EMAIL = 'redcore021@gmail.com';
+  // (contact.js puts what is saved in the admin into RC_CONTACT)
+  const reach = () => ({ wa: '972525956062', email: 'redcore021@gmail.com', ...window.RC_CONTACT });
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const phoneOk = (v) => /^0\d{1,2}-?\d{3}-?\d{4}$|^\+?972-?\d{1,2}-?\d{3}-?\d{4}$/.test(v.replace(/\s/g, ''));
 
@@ -21,7 +21,7 @@
       lines.push('', 'פרטי המזמין:', `• שם: ${customer.name}`, `• טלפון: ${customer.phone}`, `• עיר: ${customer.city}`);
       if (customer.notes) lines.push(`• הערות: ${customer.notes}`);
     }
-    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    window.open(`https://wa.me/${reach().wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
   };
 
   let dlg = null;
@@ -103,9 +103,14 @@
       if (quick) { whatsapp(current); dlg.close(); return; }
       const fd = new FormData(form);
       const customer = { name: fd.get('name').trim(), phone: fd.get('phone').trim(), city: fd.get('city').trim(), notes: fd.get('notes').trim() };
+      // kept for the staff too; the static copy of the site has no server, and a failure never stops the message itself
+      if (!window.RC_STATIC) {
+        fetch('/api/public/inquiries', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ kind: 'quote', name: customer.name, phone: customer.phone, city: customer.city, topic: current.title.slice(0, 160), message: customer.notes, details: specText(current).join('\n') }) }).catch(() => {});
+      }
       if ((e.submitter?.dataset.channel || 'whatsapp') === 'email') {
         const body = [...specText(current), '', `שם: ${customer.name}`, `טלפון: ${customer.phone}`, `עיר: ${customer.city}`, customer.notes ? `הערות: ${customer.notes}` : ''].join('\n');
-        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`הזמנה מהאתר: ${current.title}`)}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:${reach().email}?subject=${encodeURIComponent(`הזמנה מהאתר: ${current.title}`)}&body=${encodeURIComponent(body)}`;
       } else {
         whatsapp(current, customer);
       }

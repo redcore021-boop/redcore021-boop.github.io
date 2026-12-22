@@ -1,0 +1,3 @@
+import{n as e}from"./api-B8vrxBY-.js";var t=`/api/admin/inquiries`,n={list:()=>e(`${t}?status=all`),get:n=>e(`${t}/${n}`),mark:(n,r)=>e(`${t}/${n}`,{method:`PATCH`,body:JSON.stringify({status:r})}),remove:n=>e(`${t}/${n}`,{method:`DELETE`})},r=e=>[`היי ${e.name.split(` `)[0]}, קיבלנו את ${e.kind===`quote`?`הבקשה שלך להצעת מחיר`:`הפנייה שלך`} באתר של RedCore${e.topic?`: ${e.topic}`:``}.`,...e.kind===`contact`&&e.message?[`״${e.message.length>200?`${e.message.slice(0,200)}…`:e.message}״`]:[],``,``].join(`
+`),i=e=>[`${e.kind===`quote`?`בקשה להצעת מחיר`:`פנייה`} מהאתר${e.topic?`: ${e.topic}`:``}`,e.details,e.message&&`הלקוח כתב: ${e.message}`,e.city&&`עיר: ${e.city}`].filter(Boolean).join(`
+`).slice(0,2e3);export{i as n,r,n as t};
