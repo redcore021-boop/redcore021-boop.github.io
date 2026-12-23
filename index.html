@@ -131,7 +131,7 @@
         var start = function () { if (started) return; started = true;
           window.__rcBoot = fetch('/api/public/bootstrap', { credentials: 'include' }).then(function (r) { return r.ok ? r.json() : null; });
           ["/assets/jsx-runtime-DzELr7eJ.js","/assets/api-B8vrxBY-.js","/assets/SiteContext-m-0dZyB2.js","/assets/AccountContext-De73qgPf.js","/assets/Icon-BS5_c2rV.js","/assets/format-C7s7BauV.js","/assets/img-D66So4wM.js","/assets/Modal--LLa_3Pn.js","/assets/categories-qheGVx6S.js","/assets/OrderDrawer-BM6jmlew.js"].forEach(function (h) { var l = document.createElement('link'); l.rel = 'modulepreload'; l.crossOrigin = ''; l.href = h; document.head.appendChild(l); });
-          var s = document.createElement('script'); s.type = 'module'; s.crossOrigin = ''; s.src = "/assets/index-B8A9QAbw.js"; document.body.appendChild(s);
+          var s = document.createElement('script'); s.type = 'module'; s.crossOrigin = ''; s.src = "/assets/index-B3faHC7y.js"; document.body.appendChild(s);
         };
         // (a timer set inside requestAnimationFrame runs after that frame is painted)
         var go = function () { requestAnimationFrame(function () { setTimeout(start, 0); }); setTimeout(start, 3000); };
